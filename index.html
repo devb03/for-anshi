@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Anshi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A playful personal scrapbook page made as a gift for one person. Visitors tap to open it, shuffle a stack of polaroid photos, watch countdowns, open little letters, pick their mood, redeem cute coupons and tap a jar for compliments. Bright pink and plum scrapbook look with handwritten captions, confetti and floating hearts, like a digital love note or greeting card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff5c8f,#26091e);--ink:light-dark(#2b0b22,#ffe9f0);--paper:light-dark(#fff6f0,#3a1430);--plum:light-dark(#2b0b22,#ffd9e6);--sun:#ffd23f;--pink:light-dark(#ff5c8f,#ff7aa5);--soft:light-dark(#ffe3ec,#4a1a3d);--card-ink:light-dark(#2b0b22,#ffe9f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,7vw,48px)}
+.hand{font-family:Caveat,cursive;font-weight:700}
+section{padding:64px 18px}.wrap{max-width:1000px;margin:0 auto}
+button{font:inherit;cursor:pointer;border:0;min-height:44px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--plum);color:light-dark(#fff,#2b0b22);text-align:center;padding:24px;transition:opacity .6s,visibility .6s}
+#gate.gone{opacity:0;visibility:hidden}
+#gate .env{width:min(300px,78vw);aspect-ratio:1.5;background:var(--pink);border-radius:14px;position:relative;margin:28px auto;box-shadow:0 18px 40px #0006;animation:bob 2.4s ease-in-out infinite}
+#gate .env::before{content:"";position:absolute;inset:0 0 auto 0;height:62%;background:light-dark(#ff86ab,#ff9abb);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0}
+#gate .seal{position:absolute;left:50%;top:50%;translate:-50% -30%;width:58px;height:58px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:28px;color:#2b0b22;box-shadow:0 4px 10px #0004}
+#gate p{font-size:20px;margin:0}
+#gate .big{font-family:"Baloo 2";font-weight:800;font-size:clamp(34px,9vw,52px);line-height:1.05}
+#open{background:var(--sun);color:#2b0b22;font-weight:800;padding:12px 30px;border-radius:99px;font-size:18px;margin-top:8px}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+</style>
+<div id="gate" role="dialog" aria-label="Opening">
+  <div>
+    <p class="hand" style="font-size:28px">psst… Anshi</p>
+    <div class="big">You've got mail</div>
+    <div class="env"><div class="seal">♥</div></div>
+    <button id="open">Tap to open</button>
+  </div>
+</div>
+
+<style>
+#hero{min-height:100svh;display:grid;align-items:center;padding-top:40px;position:relative;overflow:hidden}
+#hero .wrap{display:grid;gap:34px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:760px){#hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+#hero h1{font-size:clamp(46px,11vw,84px);color:light-dark(#fff,#ffe9f0);text-shadow:4px 4px 0 var(--plum)}
+:root[data-theme=dark] #hero h1,:root:not([data-theme]) #hero h1{text-shadow:4px 4px 0 light-dark(#2b0b22,#ff5c8f)}
+#hero .sub{font-size:19px;max-width:30ch;margin:16px 0 0;font-weight:700}
+#hero .tag{display:inline-block;background:var(--sun);color:#2b0b22;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;rotate:-3deg;margin-bottom:14px}
+.pol{background:#fff;padding:12px 12px 0;border-radius:4px;box-shadow:0 14px 34px #0005;color:#2b0b22}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.pol figcaption{font-family:Caveat;font-weight:700;font-size:24px;text-align:center;padding:8px 4px 12px;line-height:1.1}
+#hero .pol{width:min(360px,82vw);justify-self:center;rotate:4deg;position:relative}
+.tape{position:absolute;width:110px;height:30px;background:#ffd23fcc;top:-14px;left:50%;translate:-50% 0;rotate:-6deg}
+.scroll-hint{position:absolute;bottom:18px;left:50%;translate:-50% 0;font-weight:800;font-size:14px;animation:bob 2s infinite;opacity:.85}
+</style>
+<section id="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Exclusive · members only · 1 member</span>
+      <h1>Anshi's own little corner of the internet</h1>
+      <p class="sub">No ads, no algorithm, no time pass. Just things that are meant to make your day better. Scroll slowly, and tap everything.</p>
+    </div>
+    <figure class="pol" style="margin:0">
+      <div class="tape"></div>
+      <img src="c.jpg" alt="Devansh and Anshi, a close-up selfie">
+      <figcaption>my favourite person, and her favourite person</figcaption>
+    </figure>
+  </div>
+  <div class="scroll-hint">scroll ↓</div>
+</section>
+
+<style>
+#photos{background:var(--plum);color:light-dark(#ffe9f0,#2b0b22)}
+#photos .wrap{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:760px){#photos .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+#stack{position:relative;width:min(320px,78vw);aspect-ratio:.8/1.08;justify-self:center;cursor:pointer;margin:20px 0 10px}
+#stack .pol{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+#stack .pol img{aspect-ratio:auto;height:calc(100% - 78px)}
+#stack .pol:not(:first-child) figcaption{visibility:hidden}
+#stack{margin-bottom:34px}
+#photos p{font-size:18px;max-width:34ch}
+.pill{display:inline-block;background:var(--sun);color:#2b0b22;border-radius:99px;padding:10px 22px;font-weight:800}
+</style>
+<section id="photos">
+  <div class="wrap">
+    <div>
+      <h2>Evidence that we are, in fact, cute</h2>
+      <p>Exhibits A, B and C. Tap the stack to flip through them. The jury has already decided.</p>
+      <button class="pill" id="shuffle">Next photo →</button>
+    </div>
+    <div id="stack" role="button" aria-label="Photo stack, tap for next photo" tabindex="0"></div>
+  </div>
+</section>
+
+<style>
+#count .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:28px}
+.cd{background:var(--paper);color:var(--card-ink);border-radius:20px;padding:20px 20px 18px;box-shadow:0 8px 0 var(--plum)}
+.cd b{display:block;font-family:"Baloo 2";font-weight:800;font-size:54px;line-height:1;color:var(--pink)}
+.cd .what{font-weight:800;font-size:18px;margin-top:6px}
+.cd small{opacity:.75;font-size:14px}
+#together{background:var(--sun);color:#2b0b22;border-radius:24px;padding:22px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+#together b{font-family:"Baloo 2";font-size:clamp(48px,12vw,76px);line-height:1}
+#together span{font-weight:800;font-size:18px}
+</style>
+<section id="count">
+  <div class="wrap">
+    <h2>Things to look forward to</h2>
+    <p style="max-width:40ch;font-weight:700">Long distance is just a countdown with extra steps.</p>
+    <div id="together"><b id="days">…</b><span>days of putting up with me since 29 March 2025 (and counting, sorry)</span></div>
+    <div class="grid" id="cds"></div>
+  </div>
+</section>
+
+<style>
+#mood{background:var(--soft);color:var(--card-ink)}
+.moods{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.moods button{background:var(--paper);color:var(--card-ink);border-radius:99px;padding:10px 18px;font-weight:800;border:3px solid var(--plum)}
+.moods button[aria-pressed=true]{background:var(--plum);color:light-dark(#fff,#2b0b22)}
+#moodOut{min-height:120px;background:var(--paper);border-radius:20px;padding:22px;font-size:20px;font-weight:700;max-width:640px;box-shadow:0 8px 0 var(--pink)}
+#moodOut .hand{font-size:30px;display:block;line-height:1.1;margin-bottom:6px;color:var(--pink)}
+</style>
+<section id="mood">
+  <div class="wrap">
+    <h2>How's your day going?</h2>
+    <div class="moods" id="moods"></div>
+    <div id="moodOut" aria-live="polite"><span class="hand">Pick one, honestly.</span>I'll know if you lie. I always know.</div>
+  </div>
+</section>
+
+<style>
+#letters{background:var(--plum);color:light-dark(#ffe9f0,#2b0b22)}
+.envs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:26px}
+.envs button{background:var(--pink);color:#fff;border-radius:16px;padding:26px 16px;text-align:left;font-weight:800;font-size:18px;position:relative;overflow:hidden;box-shadow:0 6px 0 #0004;transition:transform .2s}
+.envs button::after{content:"";position:absolute;inset:0 0 auto;height:50%;background:#ffffff26;clip-path:polygon(0 0,100% 0,50% 100%)}
+.envs button:hover{transform:translateY(-3px) rotate(-1deg)}
+.envs button small{display:block;font-family:Caveat;font-size:22px;font-weight:600}
+#letter{position:fixed;inset:0;z-index:40;background:#2b0b22cc;display:none;place-items:center;padding:20px}
+#letter.on{display:grid}
+#letter .paper{background:#fff6f0;color:#2b0b22;max-width:440px;width:100%;border-radius:8px;padding:30px 26px 24px;box-shadow:0 20px 50px #0008;animation:pop .35s cubic-bezier(.2,1.4,.4,1);max-height:85svh;overflow:auto}
+#letter h3{font-family:Caveat;font-size:34px;margin:0 0 10px;color:#e23d74;line-height:1}
+#letter p{font-size:18px;margin:0 0 12px}
+#letter .sig{font-family:Caveat;font-size:26px;text-align:right;margin:6px 0 14px}
+#close{background:#2b0b22;color:#fff;border-radius:99px;padding:8px 24px;font-weight:800}
+@keyframes pop{from{transform:scale(.7) rotate(-4deg);opacity:0}}
+</style>
+<section id="letters">
+  <div class="wrap">
+    <h2>Open when…</h2>
+    <p style="max-width:38ch">Little letters for specific moments. No peeking at all of them at once. (You will. I know.)</p>
+    <div class="envs" id="envs"></div>
+  </div>
+</section>
+<div id="letter" role="dialog" aria-modal="true" aria-labelledby="lt"><div class="paper"><h3 id="lt"></h3><div id="lb"></div><div class="sig">— D</div><button id="close">Close</button></div></div>
+
+<style>
+#coupons .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:26px}
+.cp{background:var(--paper);color:var(--card-ink);border-radius:14px;padding:18px 18px 16px;border:3px dashed var(--plum);position:relative;display:flex;flex-direction:column;gap:10px}
+.cp .t{font-family:"Baloo 2";font-weight:800;font-size:22px;line-height:1.1}
+.cp small{opacity:.75;font-size:14px}
+.cp a{align-self:flex-start;background:var(--plum);color:light-dark(#fff,#2b0b22);text-decoration:none;font-weight:800;border-radius:99px;padding:10px 18px;margin-top:auto}
+.cp.used{opacity:.55}.cp.used::after{content:"REDEEMED";position:absolute;top:40%;left:50%;translate:-50% -50%;rotate:-12deg;border:4px solid #e23d74;color:#e23d74;font-weight:800;font-size:26px;padding:2px 12px;border-radius:8px;background:var(--paper)}
+</style>
+<section id="coupons">
+  <div class="wrap">
+    <h2>Your coupon book</h2>
+    <p style="max-width:42ch;font-weight:700">Valid forever. Non-transferable. Tap redeem and it'll send me a WhatsApp, so I can't pretend I didn't see it.</p>
+    <div class="grid" id="cps"></div>
+  </div>
+</section>
+
+<style>
+#jar{background:var(--sun);color:#2b0b22;text-align:center}
+#jarBtn{background:none;padding:0;margin:26px auto 10px;display:block;position:relative;width:170px;height:200px}
+#jarBtn .glass{position:absolute;inset:30px 10px 0;border:5px solid #2b0b22;border-radius:30px 30px 40px 40px;background:#ffffff80;overflow:hidden}
+#jarBtn .lid{position:absolute;left:24px;right:24px;top:8px;height:30px;background:#ff5c8f;border:5px solid #2b0b22;border-radius:10px}
+#jarBtn .h{position:absolute;font-size:26px;color:#e23d74}
+#jarBtn:active{transform:rotate(-8deg)}
+#comp{font-family:Caveat;font-size:clamp(28px,7vw,40px);font-weight:700;min-height:2.4em;max-width:22ch;margin:0 auto;line-height:1.1}
+#miss{background:#2b0b22;color:#fff;border-radius:99px;padding:14px 28px;font-weight:800;font-size:18px;margin-top:30px}
+#missN{display:block;margin-top:10px;font-weight:700}
+</style>
+<section id="jar">
+  <div class="wrap">
+    <h2>The compliment jar</h2>
+    <p style="font-weight:700">Bottomless. Shake it whenever.</p>
+    <button id="jarBtn" aria-label="Shake the jar for a compliment"><span class="lid"></span><span class="glass" id="glass"></span></button>
+    <div id="comp" aria-live="polite">tap the jar ↑</div>
+    <button id="miss">Press if you miss me</button>
+    <span id="missN"></span>
+  </div>
+</section>
+
+<style>
+footer{background:var(--plum);color:light-dark(#ffe9f0,#2b0b22);text-align:center;padding:56px 18px 64px}
+footer .hand{font-size:clamp(34px,8vw,48px);line-height:1.1}
+footer p{margin:12px auto 0;max-width:36ch;font-weight:700}
+</style>
+<footer>
+  <div class="hand">Ok bas. Now go, time pass mat karo.</div>
+  <p>Made by Devansh, for exactly one person in Bangalore. Come back whenever your day needs it.</p>
+  <p style="font-size:14px;opacity:.8;font-weight:400">Heads up: I get a little ping on my phone when you open this, pick a mood, open a letter, redeem a coupon or press "miss me". So yes, I'll know.</p>
+</footer>
+
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* sends Devansh a push notification through ntfy (topic below) */
+const TOPIC='for-anshi-e4aed6da1a';
+let lastPing={};
+function ping(title,msg,tag='heart'){
+  const now=Date.now();if(lastPing[title+msg]&&now-lastPing[title+msg]<20000)return;lastPing[title+msg]=now;
+  try{fetch(`https://ntfy.sh/${TOPIC}?title=${encodeURIComponent(title)}&tags=${tag}`,{method:'POST',body:msg,keepalive:true}).catch(()=>{})}catch{}
+}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('anshi-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('anshi-'+k,JSON.stringify(v))}catch{}}};
+
+/* ---------- confetti & hearts ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],run=false;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+size();addEventListener('resize',size);
+const cols=['#ff5c8f','#ffd23f','#ffffff','#ff9abb','#7b2cbf'];
+function burst(kind='confetti',n=120,x=innerWidth/2,y=innerHeight/2){
+  if(reduce)return;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,s=kind==='rain'?0:4+Math.random()*8;
+    parts.push({k:kind==='confetti'?'c':'h',x:kind==='rain'?Math.random()*innerWidth:x,y:kind==='rain'?-20-Math.random()*innerHeight*.6:y,
+      vx:kind==='rain'?(Math.random()-.5):Math.cos(a)*s,vy:kind==='rain'?1.5+Math.random()*2:Math.sin(a)*s-4,
+      r:Math.random()*6.28,vr:(Math.random()-.5)*.3,sz:kind==='confetti'?6+Math.random()*6:14+Math.random()*16,c:cols[i%cols.length],life:0});
+  }
+  if(!run){run=true;requestAnimationFrame(tick)}
+}
+function heart(x,y,s,c){cx.fillStyle=c;cx.beginPath();cx.moveTo(x,y+s*.3);cx.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);cx.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);cx.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);cx.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);cx.fill()}
+function tick(){
+  const d=devicePixelRatio;cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.y<innerHeight+40&&p.life<600);
+  for(const p of parts){
+    p.life++;p.x+=p.vx;p.y+=p.vy;p.vy+=p.k==='c'?.18:.04;p.vx*=.99;p.r+=p.vr;
+    if(p.k==='c'){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.sz/2,-p.sz/4,p.sz,p.sz/2);cx.restore()}
+    else heart(p.x,p.y,p.sz,p.c==='#ffffff'?'#ff5c8f':p.c==='#7b2cbf'?'#e23d74':p.c);
+  }
+  if(parts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}
+}
+
+/* ---------- gate ---------- */
+$('open').addEventListener('click',()=>{$('gate').classList.add('gone');ping('Anshi opened the site','She just tapped open on her website','tada');burst('confetti',180,innerWidth/2,innerHeight*.55)});
+
+/* ---------- photo stack ---------- */
+const photos=[
+  {src:'a.jpg',cap:'that dinner under the cherry blossoms 🌸',alt:'Devansh and Anshi under pink blossoms at a restaurant'},
+  {src:'b.jpg',cap:'Bangalore all lit up, still not the brightest thing in the frame',alt:'Devansh and Anshi under a lit-up arch in Bangalore'},
+  {src:'c.jpg',cap:'the "okay one more, this time properly" selfie',alt:'Close-up selfie of Devansh and Anshi'}
+];
+let order=[0,1,2];
+const stack=$('stack');
+function drawStack(){
+  stack.innerHTML=order.map((i,pos)=>{const p=photos[i],rot=[-3,5,-7][pos],off=pos*8;
+    return `<figure class="pol" style="margin:0;z-index:${3-pos};transform:translate(${off}px,${off}px) rotate(${rot}deg)"><img src="${p.src}" alt="${p.alt}"><figcaption>${p.cap}</figcaption></figure>`}).join('');
+}
+function next(){const top=stack.firstElementChild;if(top){top.style.transform='translate(120%,-10%) rotate(25deg)';top.style.opacity='0'}
+  setTimeout(()=>{order.push(order.shift());drawStack()},350)}
+drawStack();
+stack.addEventListener('click',next);$('shuffle').addEventListener('click',next);
+stack.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();next()}});
+
+/* ---------- countdowns ---------- */
+const today=new Date();today.setHours(0,0,0,0);
+const start=new Date(2025,2,29);
+$('days').textContent=Math.round((today-start)/864e5).toLocaleString('en-IN');
+function nextOf(m,d){let t=new Date(today.getFullYear(),m,d);if(t<today)t=new Date(today.getFullYear()+1,m,d);return t}
+const events=[
+  {t:nextOf(0,28),what:'Your birthday',note:'Birthday girl loading… please stay patient'},
+  {t:new Date(2027,2,13),what:'Arijit Singh, live, together',note:'13 March, Bangalore. Bring your loudest voice.',once:'Hope you\'re still humming it.'},
+  {t:nextOf(2,29),what:'Our anniversary',note:'29 March. Another year of you choosing me.'}
+];
+$('cds').innerHTML=events.map(e=>{const n=Math.round((e.t-today)/864e5);
+  const big=n===0?'Today!':n<0?'♥':n;const lbl=n===0?'it\'s today!!':n<0?e.once:(n===1?'day to go':'days to go');
+  return `<div class="cd"><b>${big}</b><small>${lbl}</small><div class="what">${e.what}</div><small>${e.note}</small></div>`}).join('');
+
+/* ---------- mood ---------- */
+const moods=[
+  {k:'Amazing',h:'Of course it is.',m:'You deserve every good thing today. Tell me all of it tonight, every single detail.',fx:'confetti'},
+  {k:'Meh',h:'Meh days are allowed.',m:'Get yourself something nice to eat, put on your comfiest clothes, and call me. Meh doesn\'t stand a chance.',fx:'rain'},
+  {k:'Stressed',h:'Deep breath. Another one.',m:'Whatever it is, you\'ve handled harder. You\'re smarter than you give yourself credit for, and I\'m one call away.',fx:'rain'},
+  {k:'Missing you',h:'Same. Annoyingly same.',m:'The distance is temporary, we aren\'t. Check the countdowns above. Every day is one less.',fx:'rain'},
+  {k:'Hungry',h:'Classic.',m:'Go eat first, then come back. Everything is more manageable after food. (This is science.)',fx:'confetti'}
+];
+$('moods').innerHTML=moods.map((m,i)=>`<button data-i="${i}" aria-pressed="false">${m.k}</button>`).join('');
+$('moods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  for(const x of $('moods').children)x.setAttribute('aria-pressed',x===b);
+  const m=moods[b.dataset.i];ping('Mood: '+m.k,'Anshi says her day is: '+m.k,m.k==='Stressed'||m.k==='Meh'?'warning':'sparkles');$('moodOut').innerHTML=`<span class="hand">${m.h}</span>${m.m}`;
+  const r=b.getBoundingClientRect();burst(m.fx,m.fx==='rain'?60:110,r.left+r.width/2,r.top)});
+
+/* ---------- letters ---------- */
+const letters=[
+  {k:'you miss me',s:'(so, probably right now)',b:['Hi. I miss you too, more than I let on on calls.','Close your eyes and think of the last time we sat next to each other doing absolutely nothing. That\'s the plan for next time too. Then call me, even if it\'s just to say nothing.']},
+  {k:'you\'ve had a bad day',s:'(and want to quit everything)',b:['First of all, whoever or whatever made today bad: wrong. Completely wrong.','You are kind, sharp and much stronger than one bad day. Tomorrow resets. Tonight, you get to be dramatic about it and I will agree with everything you say.']},
+  {k:'you can\'t sleep',s:'(it\'s 2 am, isn\'t it)',b:['Put the phone down after this one. Okay, after this one.','Think of three good things from today, however tiny. I\'ll go first: you read this. Goodnight, sleepyhead.']},
+  {k:'you need a laugh',s:'(guaranteed or your money back)',b:['Remember: I am the person who gets told "time pass mat karo" on a regular basis, and you\'re the only one who can say it and get away with it.','That alone should make you smile. If not, call me and I\'ll do something stupid on purpose.']},
+  {k:'you doubt yourself',s:'(you shouldn\'t, but okay)',b:['You see right through me every single time. Imagine being that good at reading people and still doubting yourself.','Whatever you\'re worried about, I\'m betting on you. I always do.']},
+  {k:'you\'re just bored',s:'(the most honest envelope)',b:['Bored? Good. Text me the worst pickup line you can think of. I\'ll rate it out of 10.','Then go redeem a coupon from below. That\'s what they\'re for.']}
+];
+$('envs').innerHTML=letters.map((l,i)=>`<button data-i="${i}">Open when ${l.k}<small>${l.s}</small></button>`).join('');
+let last=null;
+$('envs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;last=b;const l=letters[b.dataset.i];ping('Letter opened','Open when '+l.k,'envelope');
+  $('lt').textContent='Open when '+l.k;$('lb').innerHTML=l.b.map(p=>`<p>${p}</p>`).join('');$('letter').classList.add('on');$('close').focus();burst('rain',30)});
+function shut(){$('letter').classList.remove('on');last?.focus()}
+$('close').addEventListener('click',shut);
+$('letter').addEventListener('click',e=>{if(e.target.id==='letter')shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('letter').classList.contains('on'))shut()});
+
+/* ---------- coupons ---------- */
+const coupons=[
+  {t:'One long call',d:'No "I\'ll call you back in 5 minutes". Full attention, no phone-in-other-hand.'},
+  {t:'You pick the movie',d:'Zero complaints, zero "but this one has better reviews".'},
+  {t:'One dosa date, my treat',d:'Next time we\'re in the same city. Extra chutney included.'},
+  {t:'Win one argument',d:'Instantly. No questions asked. Use wisely, this one is rare.'},
+  {t:'One "time pass mat karo"',d:'Use on me any time I\'m wasting time. I will obey, immediately and without sulking.'},
+  {t:'One surprise',d:'I don\'t know what yet. That\'s what makes it a surprise.'}
+];
+const used=store.get('used',[]);
+function drawCps(){$('cps').innerHTML=coupons.map((c,i)=>{const u=used.includes(i);
+  return `<div class="cp${u?' used':''}"><div class="t">${c.t}</div><small>${c.d}</small><a href="https://wa.me/?text=${encodeURIComponent('🎟️ Coupon redeemed: '+c.t+'\n\n'+c.d+'\n\nNo backing out now 😌')}" target="_blank" rel="noopener" data-i="${i}">${u?'Redeem again':'Redeem'}</a></div>`}).join('')}
+drawCps();
+$('cps').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const i=+a.dataset.i;ping('Coupon redeemed!',coupons[i].t+' \u2014 '+coupons[i].d,'tickets');
+  if(!used.includes(i)){used.push(i);store.set('used',used)}const r=a.getBoundingClientRect();burst('confetti',90,r.left+40,r.top);setTimeout(drawCps,400)});
+
+/* ---------- jar ---------- */
+const comps=['Your smile could fix a bad Monday.','You make glasses look like a whole aesthetic.','You\'re the smartest person in most rooms, and you don\'t even show off about it.','Talking to you is the best part of my day. Every day.','You have excellent taste. (Exhibit A: me.)','You see right through me and still like what you see. Impressive.','You\'d win any argument against me anyway. The coupon is just a formality.','Bangalore is lucky. For now.','Your laugh is my favourite sound, and I\'m going to an Arijit concert, so that\'s saying something.','You make long distance feel short.','You\'re cute when you\'re annoyed. Please don\'t test this.','Somehow you get prettier every video call. Explain.'];
+let ci=-1;const g=$('glass');
+g.innerHTML=Array.from({length:14},(_,i)=>`<span class="h" style="left:${(i*37)%110}px;bottom:${Math.floor(i/4)*30}px;rotate:${(i*47)%60-30}deg">♥</span>`).join('');
+$('jarBtn').addEventListener('click',e=>{let n;do{n=Math.floor(Math.random()*comps.length)}while(n===ci);ci=n;$('comp').textContent=comps[n];ping('Compliment jar','She shook the jar','jar');
+  const r=e.currentTarget.getBoundingClientRect();burst('hearts',24,r.left+r.width/2,r.top+30)});
+let miss=store.get('miss',0);
+function drawMiss(){$('missN').textContent=miss?`You've missed me ${miss} time${miss>1?'s':''} on this page. I'm keeping count.`:''}
+drawMiss();
+$('miss').addEventListener('click',()=>{ping('She misses you','Anshi pressed "miss me"','two_hearts');miss++;store.set('miss',miss);drawMiss();burst('rain',70)});
+}
+</script>
+</body>
+</html>
