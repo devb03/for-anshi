@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For Anshi</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="A playful personal scrapbook page made as a gift for one person. Visitors tap to open it, shuffle a stack of polaroid photos, watch countdowns, open little letters, pick their mood, redeem cute coupons and tap a jar for compliments. Bright pink and plum scrapbook look with handwritten captions, confetti and floating hearts, like a digital love note or greeting card.">
+<meta name="claude:search" content="A playful personal scrapbook page made as a gift for one person. Visitors tap to open it, shuffle polaroid photos, watch countdowns and animated stickers, take a couples quiz, scratch a scratch card, open little letters, pick their mood, tear off and redeem cute coupons and tap a jar for compliments. Bright pink and plum scrapbook look with handwritten captions, confetti and floating hearts, like a digital love note or greeting card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -58,6 +58,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .pol figcaption{font-family:Caveat;font-weight:700;font-size:24px;text-align:center;padding:8px 4px 12px;line-height:1.1}
 #hero .pol{width:min(360px,82vw);justify-self:center;rotate:4deg;position:relative}
 .tape{position:absolute;width:110px;height:30px;background:#ffd23fcc;top:-14px;left:50%;translate:-50% 0;rotate:-6deg}
+#hero .pol .sticker{position:absolute;width:36%;aspect-ratio:1;height:auto;left:-10%;top:-5%;border-radius:50%;box-shadow:0 10px 24px #0005;rotate:-8deg;border:4px solid #fff;object-fit:cover}
 .scroll-hint{position:absolute;bottom:18px;left:50%;translate:-50% 0;font-weight:800;font-size:14px;animation:bob 2s infinite;opacity:.85}
 </style>
 <section id="hero">
@@ -70,6 +71,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
     <figure class="pol" style="margin:0">
       <div class="tape"></div>
       <img src="c.jpg" alt="Devansh and Anshi, a close-up selfie">
+      <img class="sticker" src="us.gif" alt="" aria-hidden="true">
       <figcaption>my favourite person, and her favourite person</figcaption>
     </figure>
   </div>
@@ -108,12 +110,17 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 #together{background:var(--sun);color:#2b0b22;border-radius:24px;padding:22px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 #together b{font-family:"Baloo 2";font-size:clamp(48px,12vw,76px);line-height:1}
 #together span{font-weight:800;font-size:18px}
+.hugcard{background:var(--paper);color:var(--card-ink);border-radius:24px;margin-top:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:700px){.hugcard{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.hugcard img{width:100%;display:block}
+.hugcard p{font-family:Caveat;font-size:32px;font-weight:700;line-height:1.1;margin:0;padding:6px 22px 22px;color:var(--pink)}
 </style>
 <section id="count">
   <div class="wrap">
     <h2>Things to look forward to</h2>
     <p style="max-width:40ch;font-weight:700">Long distance is just a countdown with extra steps.</p>
     <div id="together"><b id="days">…</b><span>days of putting up with me since 29 March 2025 (and counting, sorry)</span></div>
+    <div class="hugcard"><img src="hug.gif" alt="Two little cartoon versions of us running to each other for a hug"><p>Thane to Bangalore is just a dotted line. This is how every countdown ends.</p></div>
     <div class="grid" id="cds"></div>
   </div>
 </section>
@@ -135,6 +142,27 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 </section>
 
 <style>
+#quiz{background:var(--plum);color:light-dark(#ffe9f0,#2b0b22)}
+.qcard{background:var(--paper);color:var(--card-ink);border-radius:24px;padding:24px;margin-top:24px;max-width:640px;box-shadow:0 8px 0 var(--sun)}
+.qn{font-weight:800;opacity:.6;font-size:14px}
+.qq{font-family:"Baloo 2";font-weight:800;font-size:26px;line-height:1.15;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{background:var(--soft);color:var(--card-ink);border-radius:14px;padding:12px 16px;text-align:left;font-weight:700;border:3px solid transparent}
+.opts button.ok{background:#3ccf7a;color:#0b2b17;border-color:#0b2b17}.opts button.no{background:#ff9a9a;color:#3a0b0b;animation:shake .4s}
+@keyframes shake{25%{translate:-6px}75%{translate:6px}}
+.qbar{height:8px;border-radius:9px;background:var(--soft);margin-bottom:14px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--pink);transition:width .4s}
+#qres{font-family:Caveat;font-size:34px;line-height:1.1;color:var(--pink)}
+#qagain{background:var(--plum);color:light-dark(#fff,#2b0b22);border-radius:99px;padding:10px 22px;font-weight:800;margin-top:12px}
+</style>
+<section id="quiz">
+  <div class="wrap">
+    <h2>How well do you know us?</h2>
+    <p style="max-width:40ch">Five questions. No pressure. (There is a little pressure.)</p>
+    <div class="qcard" id="qcard" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
 #letters{background:var(--plum);color:light-dark(#ffe9f0,#2b0b22)}
 .envs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:26px}
 .envs button{background:var(--pink);color:#fff;border-radius:16px;padding:26px 16px;text-align:left;font-weight:800;font-size:18px;position:relative;overflow:hidden;box-shadow:0 6px 0 #0004;transition:transform .2s}
@@ -152,7 +180,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 </style>
 <section id="letters">
   <div class="wrap">
-    <h2>Open when…</h2>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><img src="letter.gif" alt="" aria-hidden="true" style="width:110px;border-radius:18px"><h2>Open when…</h2></div>
     <p style="max-width:38ch">Little letters for specific moments. No peeking at all of them at once. (You will. I know.)</p>
     <div class="envs" id="envs"></div>
   </div>
@@ -160,17 +188,48 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 <div id="letter" role="dialog" aria-modal="true" aria-labelledby="lt"><div class="paper"><h3 id="lt"></h3><div id="lb"></div><div class="sig">— D</div><button id="close">Close</button></div></div>
 
 <style>
+#scratch{background:var(--soft);color:var(--card-ink);text-align:center}
+.sc{position:relative;width:min(340px,86vw);aspect-ratio:3/4;margin:26px auto 12px;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px #0004;touch-action:none}
+.sc .under{position:absolute;inset:0;background:#fff6f0;color:#2b0b22;display:grid;grid-template-rows:1fr auto}
+.sc .under img{width:100%;height:100%;object-fit:cover;min-height:0}
+.sc .under p{margin:0;padding:14px 16px 18px;font-family:Caveat;font-size:30px;font-weight:700;line-height:1.05;color:#e23d74}
+.sc canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity .6s}
+</style>
+<section id="scratch">
+  <div class="wrap">
+    <h2>Scratch card</h2>
+    <p style="font-weight:700">Scratch with your finger. Guaranteed winner.</p>
+    <div class="sc"><div class="under"><img src="b.jpg" alt="Us under the lights in Bangalore"><p>You won: me. No refunds, no exchanges, valid for life.</p></div><canvas id="scv" aria-label="Scratch area"></canvas></div>
+  </div>
+</section>
+
+<style>
 #coupons .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:26px}
 .cp{background:var(--paper);color:var(--card-ink);border-radius:14px;padding:18px 18px 16px;border:3px dashed var(--plum);position:relative;display:flex;flex-direction:column;gap:10px}
 .cp .t{font-family:"Baloo 2";font-weight:800;font-size:22px;line-height:1.1}
 .cp small{opacity:.75;font-size:14px}
-.cp a{align-self:flex-start;background:var(--plum);color:light-dark(#fff,#2b0b22);text-decoration:none;font-weight:800;border-radius:99px;padding:10px 18px;margin-top:auto}
+.cp button{align-self:flex-start;background:var(--plum);color:light-dark(#fff,#2b0b22);font-weight:800;border-radius:99px;padding:10px 20px;margin-top:auto}
+.cp:hover{transform:rotate(-1deg)}.cp{transition:transform .2s}
+.cphead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cphead img{width:120px;border-radius:18px}
+#redeem{position:fixed;inset:0;z-index:45;background:#2b0b22d9;display:none;place-items:center;padding:20px}#redeem.on{display:grid}
+.tk{display:flex;width:min(420px,92vw);filter:drop-shadow(0 18px 30px #0007);animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.tk .l{flex:1;background:#fff6f0;color:#2b0b22;padding:22px 18px;border-radius:14px 0 0 14px;position:relative}
+.tk .r{width:92px;background:#ffd23f;color:#2b0b22;border-radius:0 14px 14px 0;border-left:3px dashed #2b0b22;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;writing-mode:vertical-rl;font-size:20px;transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .8s;transform-origin:left bottom}
+.tk.torn .r{transform:translate(40px,60px) rotate(28deg);opacity:0}
+.tk .t{font-family:"Baloo 2";font-weight:800;font-size:26px;line-height:1.1}
+.tk small{display:block;margin-top:6px;font-size:15px}
+.stamp{position:absolute;right:10px;top:30%;border:4px solid #e23d74;color:#e23d74;font-weight:800;font-size:22px;padding:2px 10px;border-radius:8px;rotate:-14deg;opacity:0;scale:3;transition:opacity .25s,scale .25s cubic-bezier(.3,1.6,.5,1)}
+.tk.torn .stamp{opacity:1;scale:1;transition-delay:.55s}
+#rdBtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+#rdBtns button,#rdBtns a{border-radius:99px;padding:12px 22px;font-weight:800;text-decoration:none;min-height:44px;display:inline-grid;place-items:center}
+#rdBtns [hidden]{display:none}#tear{background:#ffd23f;color:#2b0b22}#wa{background:#25d366;color:#08331a}#rdClose{background:#fff;color:#2b0b22}
+.hint{color:#fff;text-align:center;margin-top:10px;font-weight:700}
 .cp.used{opacity:.55}.cp.used::after{content:"REDEEMED";position:absolute;top:40%;left:50%;translate:-50% -50%;rotate:-12deg;border:4px solid #e23d74;color:#e23d74;font-weight:800;font-size:26px;padding:2px 12px;border-radius:8px;background:var(--paper)}
 </style>
 <section id="coupons">
   <div class="wrap">
-    <h2>Your coupon book</h2>
-    <p style="max-width:42ch;font-weight:700">Valid forever. Non-transferable. Tap redeem and it'll send me a WhatsApp, so I can't pretend I didn't see it.</p>
+    <div class="cphead"><img src="dosa.gif" alt="A little dancing dosa" ><h2>Your coupon book</h2></div>
+    <p style="max-width:42ch;font-weight:700">Valid forever. Non-transferable. Tap one, tear it off, and I'm officially on the hook.</p>
     <div class="grid" id="cps"></div>
   </div>
 </section>
@@ -202,10 +261,16 @@ footer{background:var(--plum);color:light-dark(#ffe9f0,#2b0b22);text-align:cente
 footer .hand{font-size:clamp(34px,8vw,48px);line-height:1.1}
 footer p{margin:12px auto 0;max-width:36ch;font-weight:700}
 </style>
+<div id="redeem" role="dialog" aria-modal="true" aria-label="Redeem coupon"><div>
+  <div class="tk" id="tk"><div class="l"><div class="t" id="tkT"></div><small id="tkD"></small><div class="stamp">REDEEMED</div></div><div class="r">ADMIT ONE</div></div>
+  <p class="hint" id="tkHint">Tear it off to redeem</p>
+  <div id="rdBtns"><button id="tear">Tear it off ✂️</button><a id="wa" href="#" target="_blank" rel="noopener" hidden>Tell Devansh on WhatsApp</a><button id="rdClose">Not yet</button></div>
+</div></div>
+
 <footer>
   <div class="hand">Ok bas. Now go, time pass mat karo.</div>
   <p>Made by Devansh, for exactly one person in Bangalore. Come back whenever your day needs it.</p>
-  <p style="font-size:14px;opacity:.8;font-weight:400">Heads up: I get a little note when you open this, pick a mood, open a letter, redeem a coupon or press "miss me". So yes, I'll know.</p>
+  <p style="font-size:14px;opacity:.8;font-weight:400">Heads up: I get a little note when you open this, pick a mood, take the quiz, open a letter, scratch the card, redeem a coupon or press "miss me". So yes, I'll know.</p>
 </footer>
 
 <canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60"></canvas>
@@ -326,12 +391,59 @@ const coupons=[
   {t:'One "time pass mat karo"',d:'Use on me any time I\'m wasting time. I will obey, immediately and without sulking.'},
   {t:'One surprise',d:'I don\'t know what yet. That\'s what makes it a surprise.'}
 ];
-const used=store.get('used',[]);
+const used=store.get('used2',[]);
 function drawCps(){$('cps').innerHTML=coupons.map((c,i)=>{const u=used.includes(i);
-  return `<div class="cp${u?' used':''}"><div class="t">${c.t}</div><small>${c.d}</small><a href="https://wa.me/?text=${encodeURIComponent('🎟️ Coupon redeemed: '+c.t+'\n\n'+c.d+'\n\nNo backing out now 😌')}" target="_blank" rel="noopener" data-i="${i}">${u?'Redeem again':'Redeem'}</a></div>`}).join('')}
+  return `<div class="cp${u?' used':''}"><div class="t">${c.t}</div><small>${c.d}</small><button data-i="${i}">${u?'Use again':'Redeem'}</button></div>`}).join('')}
 drawCps();
-$('cps').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const i=+a.dataset.i;ping('Coupon redeemed!',coupons[i].t+' \u2014 '+coupons[i].d,'tickets');
-  if(!used.includes(i)){used.push(i);store.set('used',used)}const r=a.getBoundingClientRect();burst('confetti',90,r.left+40,r.top);setTimeout(drawCps,400)});
+let cur=-1;
+$('cps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;const c=coupons[cur];
+  $('tkT').textContent=c.t;$('tkD').textContent=c.d;$('tk').classList.remove('torn');$('tear').hidden=false;$('wa').hidden=true;
+  $('tkHint').textContent='Tear it off to redeem';$('rdClose').textContent='Not yet';$('redeem').classList.add('on');$('tear').focus()});
+$('tear').addEventListener('click',()=>{const c=coupons[cur];$('tk').classList.add('torn');$('tear').hidden=true;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent('🎟️ Coupon redeemed: '+c.t+'\n\n'+c.d+'\n\nNo backing out now 😌');
+  setTimeout(()=>{$('wa').hidden=false;$('tkHint').textContent='Done! Now make it official:';$('rdClose').textContent='Close';burst('confetti',140,innerWidth/2,innerHeight/2)},700);
+  ping('Coupon redeemed!',c.t);if(!used.includes(cur)){used.push(cur);store.set('used2',used)}drawCps()});
+$('rdClose').addEventListener('click',()=>$('redeem').classList.remove('on'));
+$('redeem').addEventListener('click',e=>{if(e.target.id==='redeem')$('redeem').classList.remove('on')});
+
+/* ---------- quiz ---------- */
+const qs=[
+  {q:'When is our anniversary?',o:['14 February','29 March','28 January','13 March'],a:1,w:'Correct. The best day of 2025.'},
+  {q:'Whose concert are we going to together in March?',o:['Diljit Dosanjh','AP Dhillon','Arijit Singh','Prateek Kuhad'],a:2,w:'Yes! Bangalore, 13 March. Tissues ready.'},
+  {q:'Who is allowed to tell Devansh "time pass mat karo"?',o:['His boss','Literally everyone','Only you','Nobody, he never time-passes'],a:2,w:'Only you. And somehow it works every time.'},
+  {q:'Devansh\'s signature fragrance is…',o:['Acqua di Giò Profondo','Tom Ford Ombré Leather','Cool Water','1 Million Elixir'],a:0,w:'Correct. (He sold the Ombré Leather. Never again.)'},
+  {q:'Who is Devansh\'s WWE idol?',o:['John Cena','The Rock','Undertaker','CM Punk'],a:3,w:'Best in the world, apparently. You\'ve heard about it. Many times.'}
+];
+let qi=0,score=0;
+function drawQ(){const c=$('qcard');
+  if(qi>=qs.length){const msg=score===5?'5/5. Marry me energy. 💍':score>=3?`${score}/5. Pretty good, but we need more dates.`:`${score}/5. Okay, we need a long call. Tonight.`;
+    c.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div id="qres">${msg}</div><button id="qagain">Play again</button>`;
+    ping('Quiz finished','Score: '+score+'/5');burst(score>=3?'confetti':'rain',score>=3?160:50);
+    $('qagain').onclick=()=>{qi=0;score=0;drawQ()};return}
+  const q=qs[qi];
+  c.innerHTML=`<div class="qbar"><i style="width:${qi/qs.length*100}%"></i></div><div class="qn">Question ${qi+1} of ${qs.length}</div><div class="qq">${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><p id="qfb" style="min-height:1.6em;font-weight:700;margin:12px 0 0"></p>`;
+  c.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||c.dataset.lock)return;const i=+b.dataset.i;
+    if(i===q.a){c.dataset.lock=1;b.classList.add('ok');score+=c.dataset.miss?0:1;$('qfb').textContent=q.w;const r=b.getBoundingClientRect();burst('hearts',18,r.left+r.width/2,r.top);
+      setTimeout(()=>{delete c.dataset.lock;delete c.dataset.miss;qi++;drawQ()},1300)}
+    else{b.classList.add('no');c.dataset.miss=1;$('qfb').textContent='Nope. Try again 😤'}};
+}
+drawQ();
+
+/* ---------- scratch ---------- */
+{const cvs=$('scv'),g=cvs.getContext('2d');let done=false,down=false,last=null;
+ function paint(){const r=cvs.getBoundingClientRect(),d=devicePixelRatio||1;cvs.width=r.width*d;cvs.height=r.height*d;g.setTransform(d,0,0,d,0,0);
+   const gr=g.createLinearGradient(0,0,r.width,r.height);gr.addColorStop(0,'#c9c9d1');gr.addColorStop(.5,'#f1f1f5');gr.addColorStop(1,'#b8b8c2');g.fillStyle=gr;g.fillRect(0,0,r.width,r.height);
+   g.fillStyle='#8a8a96';for(let i=0;i<70;i++){g.fillRect(Math.random()*r.width,Math.random()*r.height,2,2)}
+   g.fillStyle='#2b0b22';g.textAlign='center';g.font='800 28px "Baloo 2", sans-serif';g.fillText('SCRATCH ME',r.width/2,r.height/2-6);g.font='700 22px Caveat, cursive';g.fillText('you already won ♥',r.width/2,r.height/2+24)}
+ function pos(e){const r=cvs.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+ function scratch(p){g.globalCompositeOperation='destination-out';g.lineWidth=46;g.lineCap='round';g.beginPath();g.moveTo((last||p).x,(last||p).y);g.lineTo(p.x,p.y);g.stroke();last=p}
+ function check(){if(done)return;const d=g.getImageData(0,0,cvs.width,cvs.height).data;let clear=0;for(let i=3;i<d.length;i+=64)if(d[i]===0)clear++;
+   if(clear/(d.length/64)>.5){done=true;cvs.style.opacity=0;setTimeout(()=>cvs.style.display='none',600);burst('confetti',160,innerWidth/2,innerHeight/2);ping('Scratch card','She scratched it and saw the prize')}}
+ cvs.addEventListener('pointerdown',e=>{down=true;last=null;cvs.setPointerCapture(e.pointerId);scratch(pos(e))});
+ cvs.addEventListener('pointermove',e=>{if(down)scratch(pos(e))});
+ addEventListener('pointerup',()=>{if(down){down=false;last=null;check()}});
+ document.fonts?.ready.then(paint);paint();addEventListener('resize',()=>{if(!done)paint()});
+}
 
 /* ---------- jar ---------- */
 const comps=['Your smile could fix a bad Monday.','You make glasses look like a whole aesthetic.','You\'re the smartest person in most rooms, and you don\'t even show off about it.','Talking to you is the best part of my day. Every day.','You have excellent taste. (Exhibit A: me.)','You see right through me and still like what you see. Impressive.','You\'d win any argument against me anyway. The coupon is just a formality.','Bangalore is lucky. For now.','Your laugh is my favourite sound, and I\'m going to an Arijit concert, so that\'s saying something.','You make long distance feel short.','You\'re cute when you\'re annoyed. Please don\'t test this.','Somehow you get prettier every video call. Explain.'];
@@ -339,10 +451,10 @@ let ci=-1;const g=$('glass');
 g.innerHTML=Array.from({length:14},(_,i)=>`<span class="h" style="left:${(i*37)%110}px;bottom:${Math.floor(i/4)*30}px;rotate:${(i*47)%60-30}deg">♥</span>`).join('');
 $('jarBtn').addEventListener('click',e=>{let n;do{n=Math.floor(Math.random()*comps.length)}while(n===ci);ci=n;$('comp').textContent=comps[n];ping('Compliment jar','She shook the jar','jar');
   const r=e.currentTarget.getBoundingClientRect();burst('hearts',24,r.left+r.width/2,r.top+30)});
-let miss=store.get('miss',0);
+let miss=store.get('miss2',0);
 function drawMiss(){$('missN').textContent=miss?`You've missed me ${miss} time${miss>1?'s':''} on this page. I'm keeping count.`:''}
 drawMiss();
-$('miss').addEventListener('click',()=>{ping('She misses you','Anshi pressed "miss me"','two_hearts');miss++;store.set('miss',miss);drawMiss();burst('rain',70)});
+$('miss').addEventListener('click',()=>{ping('She misses you','Anshi pressed "miss me"','two_hearts');miss++;store.set('miss2',miss);drawMiss();burst('rain',70)});
 }
 </script>
 </body>
